@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WixFox AI Workforce — 25 Autonomous Indian AI Employees</title>
+  
+  <!-- PWA Metadata for Phone (WebAPK / Add to Home Screen) and PC Desktop App -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WixFox AI">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
+
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+    .active-badge {
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+    }
+    /* Hide scrollbars for clean mobile feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/30">
+          <i class="fa-solid fa-users-gear text-white text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-300 to-white bg-clip-text text-transparent">WixFox Staff</span>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 active-badge">24/7 Active</span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">25 AI Employees (5 Autonomous Teams) • ₹0/Month</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <button onclick="openAssignModal()" class="px-3 py-2 sm:px-4 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold flex items-center space-x-2 transition shadow-md shadow-blue-600/30">
+          <i class="fa-solid fa-plus-circle"></i>
+          <span>Assign Task</span>
+        </button>
+
+        <button id="pwa-install-btn" onclick="installPWA()" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 items-center space-x-2 transition">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+
+        <a href="https://github.com/founder-svg/wixfox-staff" target="_blank" class="p-2 sm:px-3 sm:py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition" title="GitHub Repo">
+          <i class="fa-brands fa-github text-base sm:text-lg"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Category Tabs Navigation (Horizontal Scrollable on Mobile) -->
+    <div class="border-t border-slate-800/80 bg-slate-900/60 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 flex space-x-1 sm:space-x-2 py-2">
+        <button onclick="filterTeam('all')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white" data-team="all">
+          <i class="fa-solid fa-layer-group mr-1.5"></i> All Employees (25)
+        </button>
+        <button onclick="filterTeam('sales')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white" data-team="sales">
+          <i class="fa-solid fa-bullhorn mr-1.5 text-blue-400"></i> Sales & Marketing (5)
+        </button>
+        <button onclick="filterTeam('docs')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white" data-team="docs">
+          <i class="fa-solid fa-file-invoice-dollar mr-1.5 text-amber-400"></i> Quotations & SOW (5)
+        </button>
+        <button onclick="filterTeam('pm')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white" data-team="pm">
+          <i class="fa-solid fa-list-check mr-1.5 text-purple-400"></i> Project Mgmt (5)
+        </button>
+        <button onclick="filterTeam('dev')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white" data-team="dev">
+          <i class="fa-solid fa-code mr-1.5 text-emerald-400"></i> Dev & Programming (5)
+        </button>
+        <button onclick="filterTeam('finance')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white" data-team="finance">
+          <i class="fa-solid fa-chart-line mr-1.5 text-rose-400"></i> Revenue & Finance (5)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Body Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Overview Metrics Banner -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-card rounded-2xl p-4 flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold" id="total-employees-count">25</div>
+          <div class="text-xs text-slate-400">Active Indian Staff</div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-wifi"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold">Offline Sync</div>
+          <div class="text-xs text-slate-400">Self-Executing 24/7</div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold">₹0.00 / mo</div>
+          <div class="text-xs text-slate-400">Free Tier Compute</div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold" id="pending-approvals-count">2 Pending</div>
+          <div class="text-xs text-slate-400">Human Approval Gates</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Human In The Loop (HITL) Alert Card (Interactive) -->
+    <div id="hitl-banner" class="glass-card rounded-2xl p-4 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-transparent flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-signature"></i>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white">Quotation Awaiting Your Sign-off: <span class="text-amber-300">Apex Healthcare (₹1,77,000 INR)</span></h4>
+          <p class="text-xs text-slate-400">Drafted by Vikram Malhotra & Tanvi Joshi • 40/30/30 Milestone Model</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+        <button onclick="approveGate(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-md shadow-emerald-600/20">
+          <i class="fa-solid fa-check"></i>
+          <span>Approve & Dispatch</span>
+        </button>
+        <button onclick="approveGate(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs font-semibold border border-rose-500/20">
+          <i class="fa-solid fa-xmark"></i>
+          <span>Reject</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Employee Section Header -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+          <span>Employee Directory</span>
+          <span class="text-xs font-normal text-slate-400">(Click any card to rename or customize)</span>
+        </h2>
+        <p class="text-xs text-slate-400">Human-modeled Indian professionals running WixFox autonomous operations.</p>
+      </div>
+
+      <!-- Quick Search Input -->
+      <div class="relative w-full sm:w-64">
+        <i class="fa-solid fa-search absolute left-3 top-2.5 text-xs text-slate-500"></i>
+        <input type="text" id="search-input" onkeyup="searchEmployees()" placeholder="Search employee or skill..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
+      </div>
+    </div>
+
+    <!-- 25 Employees Grid -->
+    <div id="employees-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <!-- Injected via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- Edit / Rename Employee Modal -->
+  <div id="edit-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 border border-slate-700 shadow-2xl relative space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center space-x-2">
+          <i class="fa-solid fa-user-pen text-blue-400"></i>
+          <span>Customize Employee</span>
+        </h3>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="edit-employee-form" onsubmit="saveEmployeeChanges(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-emp-id">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Full Name (Indian Male / Female)</label>
+          <input type="text" id="edit-emp-name" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Gender</label>
+            <select id="edit-emp-gender" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Department</label>
+            <select id="edit-emp-team" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+              <option value="sales">Sales & Marketing</option>
+              <option value="docs">Quotations & Legal</option>
+              <option value="pm">Project Management</option>
+              <option value="dev">Dev & Programming</option>
+              <option value="finance">Revenue & Finance</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Corporate Job Title / Role</label>
+          <input type="text" id="edit-emp-role" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Photo Avatar URL (High-res portrait)</label>
+          <input type="url" id="edit-emp-avatar" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+          <!-- Quick Avatar Presets -->
+          <div class="flex items-center space-x-2 mt-2">
+            <span class="text-[10px] text-slate-500">Presets:</span>
+            <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300')" class="w-6 h-6 rounded-full overflow-hidden border border-slate-700"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></button>
+            <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300')" class="w-6 h-6 rounded-full overflow-hidden border border-slate-700"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></button>
+            <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300')" class="w-6 h-6 rounded-full overflow-hidden border border-slate-700"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></button>
+            <button type="button" onclick="setPresetAvatar('https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300')" class="w-6 h-6 rounded-full overflow-hidden border border-slate-700"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover"></button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Bio & Specialization</label>
+          <textarea id="edit-emp-bio" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="resetEmployeeToDefault()" class="text-xs text-rose-400 hover:text-rose-300">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+          </button>
+          <div class="flex space-x-2">
+            <button type="button" onclick="closeEditModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/30">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Task Modal -->
+  <div id="assign-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 border border-slate-700 shadow-2xl relative space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white flex items-center space-x-2">
+          <i class="fa-solid fa-bullseye text-emerald-400"></i>
+          <span>Assign Offline Task</span>
+        </h3>
+        <button onclick="closeAssignModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="assign-task-form" onsubmit="submitAssignedTask(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Assign To Employee</label>
+          <select id="task-emp-select" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Task Title</label>
+          <input type="text" id="task-title" required placeholder="e.g. Scrape Gandhidham Logistics Companies" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Detailed Instructions</label>
+          <textarea id="task-desc" rows="3" required placeholder="Provide specific instructions. The agent will continue working on this even when you disconnect or go offline." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Priority</label>
+            <select id="task-priority" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+              <option value="high">High Priority</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Offline Daemon</label>
+            <div class="text-xs text-emerald-400 pt-2 font-medium flex items-center space-x-1.5">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Active on GitHub</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end space-x-2">
+          <button type="button" onclick="closeAssignModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/30">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i> Assign & Queue
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300 transform translate-y-20 opacity-0">
+    <i id="toast-icon" class="fa-solid fa-check-circle text-emerald-400 text-lg"></i>
+    <span id="toast-msg" class="text-xs font-medium">Task assigned successfully!</span>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // 25 Default Indian Corporate AI Employees (Human-Modeled)
+    const DEFAULT_EMPLOYEES = [
+      // Team 1: Sales & Marketing
+      { id: "emp_1_1", name: "Aarav Patel", gender: "male", team: "sales", team_display: "Sales & Marketing", role: "Head of Market Intelligence", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300", bio: "Researches B2B logistics & supply chain gaps across Western India corridors.", skills: ["Market Scraping", "B2B Leads", "Opportunity Analysis"] },
+      { id: "emp_1_2", name: "Ananya Iyer", gender: "female", team: "sales", team_display: "Sales & Marketing", role: "Lead Social Media Strategist", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300", bio: "Drafts viral LinkedIn thought-leadership posts and founder case-study stories.", skills: ["LinkedIn Growth", "Founder Branding", "Viral Copy"] },
+      { id: "emp_1_3", name: "Rohan Verma", gender: "male", team: "sales", team_display: "Sales & Marketing", role: "Senior SEO & Campaign Writer", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300", bio: "Optimizes wixfox.com organic search rankings and Google Business Profile.", skills: ["SEO Copy", "Landing Pages", "Keyword Ranking"] },
+      { id: "emp_1_4", name: "Priya Sharma", gender: "female", team: "sales", team_display: "Sales & Marketing", role: "Lead Qualifier & Outbound Specialist", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300", bio: "Scores 0-100 ICP fit and crafts hyper-personalized cold outreach emails.", skills: ["ICP Scoring", "Cold Emailing", "Outbound Copy"] },
+      { id: "emp_1_5", name: "Kabir Mehta", gender: "male", team: "sales", team_display: "Sales & Marketing", role: "Inbound Sales Specialist", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300", bio: "Responds to inbound queries instantly and schedules high-ticket discovery calls.", skills: ["Deal Closing", "Inbound Followup", "Client Nurture"] },
+
+      // Team 2: Quotations & Legal
+      { id: "emp_2_1", name: "Neha Gupta", gender: "female", team: "docs", team_display: "Quotations & Legal", role: "Principal Business Analyst", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300", bio: "Parses client inquiries into structured functional modules and deliverables.", skills: ["Scope Analysis", "Feature Matrix", "Requirements"] },
+      { id: "emp_2_2", name: "Vikram Malhotra", gender: "male", team: "docs", team_display: "Quotations & Legal", role: "Chief Solution Architect", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300", bio: "Queries past SOWs via pgvector RAG to engineer technical architecture scopes.", skills: ["System Design", "SOW Architecture", "RAG Archival"] },
+      { id: "emp_2_3", name: "Tanvi Joshi", gender: "female", team: "docs", team_display: "Quotations & Legal", role: "Head of Commercial Pricing", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300", bio: "Calculates fixed rate card estimates, 18% GST, and 40/30/30 milestone matrices.", skills: ["Rate Cards", "GST Modeling", "Milestone Terms"] },
+      { id: "emp_2_4", name: "Adv. Arjun Nair", gender: "male", team: "docs", team_display: "Quotations & Legal", role: "Legal Counsel & Compliance Specialist", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=300", bio: "Protects WixFox via Indian Contract Act terms, IP assignments, and MSMED Act clauses.", skills: ["Contract Law", "IP Protection", "MSME Act"] },
+      { id: "emp_2_5", name: "Pooja Deshmukh", gender: "female", team: "docs", team_display: "Quotations & Legal", role: "Proposal Formatter & Delivery Lead", avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&q=80&w=300", bio: "Renders branded proposals and fires Telegram Human-In-The-Loop approval cards.", skills: ["Proposal Styling", "PDF Generation", "Telegram HITL"] },
+
+      // Team 3: Project Management
+      { id: "emp_3_1", name: "Aditya Rao", gender: "male", team: "pm", team_display: "Project Management", role: "Agile Project Lead & Sprint Master", avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=300", bio: "Splits signed SOWs into tracked GitHub Issues and sprint checklists.", skills: ["Sprint Planning", "GitHub Issues", "Scrum Master"] },
+      { id: "emp_3_2", name: "Sneha Kulkarni", gender: "female", team: "pm", team_display: "Project Management", role: "Sprint Velocity & Blocker Tracker", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=300", bio: "Monitors daily git commits, identifies bottlenecks, and ensures on-time release.", skills: ["Velocity Tracking", "Blocker Removal", "Milestone Auditing"] },
+      { id: "emp_3_3", name: "Rahul Saxena", gender: "male", team: "pm", team_display: "Project Management", role: "Client Asset & Dependency Manager", avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=300", bio: "Chases client API credentials, brand guidelines, and third-party keys courteously.", skills: ["Asset Intake", "Credential Chasing", "Client Rapport"] },
+      { id: "emp_3_4", name: "Divya Menon", gender: "female", team: "pm", team_display: "Project Management", role: "Client Briefing & Reporting Lead", avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=300", bio: "Writes Friday client progress reports highlighting demo milestones and next steps.", skills: ["Client Updates", "Demo Delivery", "Briefings"] },
+      { id: "emp_3_5", name: "Karan Singhania", gender: "male", team: "pm", team_display: "Project Management", role: "Risk & Scope Creep Guard", avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=300", bio: "Guards against scope creep by strictly enforcing SOW baseline deliverables.", skills: ["Scope Guard", "Risk Audit", "Contract Baseline"] },
+
+      // Team 4: Dev & Programming
+      { id: "emp_4_1", name: "Devendra 'Dev' Reddy", gender: "male", team: "dev", team_display: "Dev & Engineering", role: "Tech Lead & System Architect", avatar: "https://images.unsplash.com/photo-1531891437562-4301cf0931ee?auto=format&fit=crop&q=80&w=300", bio: "Triages development tickets, plans architectures, and enforces clean async code.", skills: ["Tech Architecture", "Code Triage", "System Patterns"] },
+      { id: "emp_4_2", name: "Meera Nambiar", gender: "female", team: "dev", team_display: "Dev & Engineering", role: "Senior Frontend UI/UX Engineer", avatar: "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=300", bio: "Builds responsive React / Next.js 14 and Tailwind CSS components.", skills: ["Next.js 14", "React", "Tailwind CSS", "Mobile UX"] },
+      { id: "emp_4_3", name: "Siddharth Chatterjee", gender: "male", team: "dev", team_display: "Dev & Engineering", role: "Senior Backend & Cloud Engineer", avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&q=80&w=300", bio: "Builds FastAPI backend endpoints, PostgreSQL schemas, and webhook synchronizers.", skills: ["FastAPI", "Python", "SQLAlchemy", "PostgreSQL"] },
+      { id: "emp_4_4", name: "Ritu Aggarwal", gender: "female", team: "dev", team_display: "Dev & Engineering", role: "QA Automation & Test Lead", avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300", bio: "Writes rigorous pytest and unit test suites, ensuring 95%+ test coverage.", skills: ["Pytest", "Test Automation", "CI/CD Tests"] },
+      { id: "emp_4_5", name: "Farhan Khan", gender: "male", team: "dev", team_display: "Dev & Engineering", role: "DevOps & PR Packager", avatar: "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&q=80&w=300", bio: "Packages verified code changes into clean GitHub Pull Requests for founder merge.", skills: ["GitHub PRs", "Git Flow", "Docker Sandbox"] },
+
+      // Team 5: Revenue & Finance
+      { id: "emp_5_1", name: "Manish Agarwal", gender: "male", team: "finance", team_display: "Revenue & Finance", role: "Billing Manager & Milestone Auditor", avatar: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&q=80&w=300", bio: "Matches milestones against generated invoices and tracks incoming receivables.", skills: ["Billing Audit", "Invoicing", "Receivables"] },
+      { id: "emp_5_2", name: "Shweta Tiwari", gender: "female", team: "finance", team_display: "Revenue & Finance", role: "AMC & Recurring Retainer Manager", avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=300", bio: "Monitors recurring annual maintenance contracts expiring in the next 15 days.", skills: ["AMC Renewals", "Retainers", "Recurring MRR"] },
+      { id: "emp_5_3", name: "Varun Kapoor", gender: "male", team: "finance", team_display: "Revenue & Finance", role: "Payment Reconciliation Officer", avatar: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=300", bio: "Prepares courteous WhatsApp and email reminders for overdue client balances.", skills: ["Collections", "Payment Nudges", "Client Relations"] },
+      { id: "emp_5_4", name: "Ishita Sen", gender: "female", team: "finance", team_display: "Revenue & Finance", role: "Cloud FinOps & Quota Auditor", avatar: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?auto=format&fit=crop&q=80&w=300", bio: "Monitors GitHub minutes and Supabase storage to strictly enforce ₹0/month spend.", skills: ["Zero-Cost Auditing", "FinOps", "Free Quota Guard"] },
+      { id: "emp_5_5", name: "CA Rajesh Sundaram", gender: "male", team: "finance", team_display: "Revenue & Finance", role: "Virtual Chief Financial Officer (CFO)", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300", bio: "Synthesizes monthly P&L digests, collected revenue, profit margins, and runway.", skills: ["P&L Synthesis", "Financial Models", "Tax Forecasting"] }
+    ];
+
+    // Local Storage Management for Persistence & Renaming
+    let employees = [];
+
+    function initEmployees() {
+      const stored = localStorage.getItem('wixfox_employees');
+      if (stored) {
+        try {
+          employees = JSON.parse(stored);
+        } catch (e) {
+          employees = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+        }
+      } else {
+        employees = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
+        saveEmployees();
+      }
+      renderEmployees(employees);
+      populateTaskEmployeeSelect();
+    }
+
+    function saveEmployees() {
+      localStorage.setItem('wixfox_employees', JSON.stringify(employees));
+    }
+
+    // Render Employee Cards in Responsive Grid
+    function renderEmployees(list) {
+      const grid = document.getElementById('employees-grid');
+      grid.innerHTML = '';
+
+      list.forEach(emp => {
+        const card = document.createElement('div');
+        card.className = "glass-card rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 relative group";
+        card.innerHTML = `
+          <div>
+            <!-- Top Card Badges -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${emp.team_display}</span>
+              <div class="flex items-center space-x-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 active-badge"></span>
+                <span class="text-[11px] font-medium text-emerald-400">Ready</span>
+              </div>
+            </div>
+
+            <!-- Avatar & Identity -->
+            <div class="flex items-center space-x-3.5 mb-3">
+              <div class="relative shrink-0">
+                <img src="${emp.avatar}" alt="${emp.name}" class="w-14 h-14 rounded-full object-cover border-2 border-slate-700 shadow-md">
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-blue-500 rounded-full border-2 border-slate-900 flex items-center justify-center text-[8px] text-white" title="${emp.gender === 'male' ? 'Male' : 'Female'}">
+                  <i class="fa-solid fa-${emp.gender === 'male' ? 'mars' : 'venus'}"></i>
+                </span>
+              </div>
+              <div class="overflow-hidden">
+                <h3 class="text-sm font-bold text-white truncate group-hover:text-blue-400 transition">${emp.name}</h3>
+                <p class="text-xs text-blue-400 font-medium truncate">${emp.role}</p>
+                <p class="text-[10px] text-slate-400 truncate">${emp.id.toUpperCase()}</p>
+              </div>
+            </div>
+
+            <!-- Bio -->
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-2 mb-3.5">${emp.bio}</p>
+
+            <!-- Skills Badges -->
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${emp.skills.map(s => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/80 text-slate-400 border border-slate-700/60">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <button onclick="openEditModal('${emp.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center space-x-1.5 transition flex-1 justify-center border border-slate-700">
+              <i class="fa-solid fa-user-pen text-[11px]"></i>
+              <span>Customize</span>
+            </button>
+
+            <button onclick="quickAssign('${emp.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white text-xs font-semibold flex items-center space-x-1.5 transition flex-1 justify-center border border-blue-500/30">
+              <i class="fa-solid fa-plus-circle text-[11px]"></i>
+              <span>Assign</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter by Team Tab
+    function filterTeam(team) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.team === team) {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 hover:text-white";
+        }
+      });
+
+      if (team === 'all') {
+        renderEmployees(employees);
+      } else {
+        const filtered = employees.filter(e => e.team === team);
+        renderEmployees(filtered);
+      }
+    }
+
+    // Search input filtering
+    function searchEmployees() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const filtered = employees.filter(e => 
+        e.name.toLowerCase().includes(q) || 
+        e.role.toLowerCase().includes(q) || 
+        e.skills.some(s => s.toLowerCase().includes(q))
+      );
+      renderEmployees(filtered);
+    }
+
+    // Edit Modal Open & Save
+    function openEditModal(empId) {
+      const emp = employees.find(e => e.id === empId);
+      if (!emp) return;
+
+      document.getElementById('edit-emp-id').value = emp.id;
+      document.getElementById('edit-emp-name').value = emp.name;
+      document.getElementById('edit-emp-gender').value = emp.gender || 'male';
+      document.getElementById('edit-emp-team').value = emp.team;
+      document.getElementById('edit-emp-role').value = emp.role;
+      document.getElementById('edit-emp-avatar').value = emp.avatar;
+      document.getElementById('edit-emp-bio').value = emp.bio;
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+      document.getElementById('edit-modal').classList.add('flex');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+      document.getElementById('edit-modal').classList.remove('flex');
+    }
+
+    function setPresetAvatar(url) {
+      document.getElementById('edit-emp-avatar').value = url;
+    }
+
+    function saveEmployeeChanges(event) {
+      event.preventDefault();
+      const id = document.getElementById('edit-emp-id').value;
+      const emp = employees.find(e => e.id === id);
+      if (!emp) return;
+
+      emp.name = document.getElementById('edit-emp-name').value;
+      emp.gender = document.getElementById('edit-emp-gender').value;
+      emp.team = document.getElementById('edit-emp-team').value;
+      emp.role = document.getElementById('edit-emp-role').value;
+      emp.avatar = document.getElementById('edit-emp-avatar').value;
+      emp.bio = document.getElementById('edit-emp-bio').value;
+
+      // Update team_display
+      const teamMap = {
+        sales: "Sales & Marketing",
+        docs: "Quotations & Legal",
+        pm: "Project Management",
+        dev: "Dev & Engineering",
+        finance: "Revenue & Finance"
+      };
+      emp.team_display = teamMap[emp.team] || "Enterprise Team";
+
+      saveEmployees();
+      renderEmployees(employees);
+      closeEditModal();
+      showToast(`Updated profile for ${emp.name}!`);
+    }
+
+    function resetEmployeeToDefault() {
+      const id = document.getElementById('edit-emp-id').value;
+      const def = DEFAULT_EMPLOYEES.find(e => e.id === id);
+      if (!def) return;
+
+      const idx = employees.findIndex(e => e.id === id);
+      if (idx !== -1) {
+        employees[idx] = JSON.parse(JSON.stringify(def));
+        saveEmployees();
+        renderEmployees(employees);
+        closeEditModal();
+        showToast(`Reset ${def.name} to default settings.`);
+      }
+    }
+
+    // Assign Task Modal
+    function openAssignModal(preselectEmpId = null) {
+      populateTaskEmployeeSelect();
+      if (preselectEmpId) {
+        document.getElementById('task-emp-select').value = preselectEmpId;
+      }
+      document.getElementById('assign-modal').classList.remove('hidden');
+      document.getElementById('assign-modal').classList.add('flex');
+    }
+
+    function closeAssignModal() {
+      document.getElementById('assign-modal').classList.add('hidden');
+      document.getElementById('assign-modal').classList.remove('flex');
+    }
+
+    function quickAssign(empId) {
+      openAssignModal(empId);
+    }
+
+    function populateTaskEmployeeSelect() {
+      const select = document.getElementById('task-emp-select');
+      select.innerHTML = '';
+      employees.forEach(emp => {
+        const opt = document.createElement('option');
+        opt.value = emp.id;
+        opt.textContent = `${emp.name} — ${emp.role} (${emp.team_display})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function submitAssignedTask(event) {
+      event.preventDefault();
+      const empId = document.getElementById('task-emp-select').value;
+      const title = document.getElementById('task-title').value;
+      const desc = document.getElementById('task-desc').value;
+      const priority = document.getElementById('task-priority').value;
+      const emp = employees.find(e => e.id === empId);
+
+      closeAssignModal();
+      showToast(`Task assigned to ${emp ? emp.name : 'Agent'}! Executing offline in background.`);
+      document.getElementById('assign-task-form').reset();
+    }
+
+    // HITL Gate Approval Simulation
+    function approveGate(approved) {
+      const banner = document.getElementById('hitl-banner');
+      if (approved) {
+        banner.innerHTML = `
+          <div class="flex items-center space-x-3 text-emerald-400 py-1">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+            <div>
+              <p class="text-sm font-bold text-white">Quotation Approved by Founder!</p>
+              <p class="text-xs text-slate-400">Resumed LangGraph thread. Dispatched proposal SOW to client via email & WhatsApp.</p>
+            </div>
+          </div>
+        `;
+        showToast("Proposal approved and dispatched!");
+      } else {
+        banner.innerHTML = `
+          <div class="flex items-center space-x-3 text-rose-400 py-1">
+            <i class="fa-solid fa-circle-xmark text-xl"></i>
+            <div>
+              <p class="text-sm font-bold text-white">Quotation Rejected</p>
+              <p class="text-xs text-slate-400">Feedback sent to Docs Team for revision.</p>
+            </div>
+          </div>
+        `;
+        showToast("Proposal marked for revision.");
+      }
+    }
+
+    // Toast Alert
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+
+    // PWA Service Worker Registration & Install Prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('pwa-install-btn').classList.remove('hidden');
+      document.getElementById('pwa-install-btn').classList.add('flex');
+    });
+
+    function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            document.getElementById('pwa-install-btn').classList.add('hidden');
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        alert("To install on your phone or PC, tap 'Add to Home Screen' in your browser menu (Chrome / Safari / Edge).");
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // Initialize on load
+    window.onload = initEmployees;
+  </script>
+</body>
+</html>
