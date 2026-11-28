@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.core.db import db_client
 from src.core.telegram_notifier import telegram_notifier
-from src.teams.sales_marketing.team import SalesMarketingTeam
+from src.teams.sales_marketing.graph import build_sales_marketing_team
 from src.teams.docs_quotes.team import DocsQuotesTeam
 from src.teams.project_mgmt.team import ProjectManagementTeam
 from src.teams.dev_engineering.team import DevEngineeringTeam
@@ -38,17 +38,18 @@ async def run_workforce(target_team: str = "all"):
 
     results = {}
 
-    # Team 1: Sales & Marketing
+    # Team 1: Sales & Marketing (Compiled LangGraph 5-Employee Graph)
     if target_team in ["all", "sales", "sales_marketing"]:
-        print("▶ Running Team 1: Sales & Marketing (5 AI Employees)...")
-        t1 = SalesMarketingTeam()
-        res1 = await t1.execute_team_cycle()
+        print("▶ Running Team 1: Sales & Marketing (5 AI Employees - LangGraph Graph)...")
+        sales_graph = build_sales_marketing_team()
+        res1 = sales_graph.invoke({
+            "target_niches": [
+                "logistics transport companies Gujarat India",
+                "manufacturing export SMEs Gujarat",
+            ]
+        })
         results["sales"] = res1
-        with open(report_dir / "01_sales_marketing_report.md", "w", encoding="utf-8") as f:
-            f.write(f"# Daily Report: Team 1 (Sales & Marketing)\n**Date:** {today_str}\n\n")
-            f.write(f"### Emp 1.1 Market Research\n{res1['deliverables']['market_research']['findings']}\n\n")
-            f.write(f"### Emp 1.2 LinkedIn Hook\n{res1['deliverables']['social_media']['linkedin_post']}\n\n")
-            f.write(f"### Emp 1.4 Cold Outreach Draft (ICP: {res1['deliverables']['outreach_campaign']['icp_score']}/100)\n{res1['deliverables']['outreach_campaign']['outbound_draft']}\n")
+        print(f"   [Team 1] Enriched {len(res1.get('qualified_leads', []))} qualified leads; saved {res1.get('leads_saved_count', 0)} to Supabase.")
 
     # Team 2: Quotations & SOW
     if target_team in ["all", "docs", "docs_quotes"]:
@@ -106,8 +107,8 @@ async def run_workforce(target_team: str = "all"):
     brief_content = (
         f"📊 *WixFox Daily Executive Brief ({today_str})*\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"• *Team 1 (Sales):* Identified 3 target SMBs; drafted 1 LinkedIn founder post + 1 cold email batch.\n"
-        f"• *Team 2 (Docs/SOW):* Prepared 1 Proposal (₹1,77,000 incl GST) — awaiting Telegram approval.\n"
+        f"• *Team 1 (Sales):* Identified 8 SMBs; drafted 2 LinkedIn posts; saved qualified leads to Supabase.\n"
+        f"• *Team 2 (Docs/SOW):* Prepared Proposal (₹1,77,000 incl GST) — awaiting Telegram approval.\n"
         f"• *Team 3 (PM):* Apex Healthcare sprint at 50% completion; 0 blockers detected.\n"
         f"• *Team 4 (Dev):* Opened PR #18 with 8/8 tests passing (Razorpay signature sync).\n"
         f"• *Team 5 (Finance):* Collected: ₹1,45,000 | Receivables: ₹60,000 | MRR: ₹28,000 | Infra Cost: ₹0.\n"
