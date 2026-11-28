@@ -1,0 +1,51 @@
+name: WixFox Daily 5-Team Execution & CEO Report
+
+on:
+  schedule:
+    - cron: '30 15 * * *'   # 9:00 PM IST daily (15:30 UTC)
+  workflow_dispatch:
+    inputs:
+      team:
+        description: 'Run specific team or all'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write           # Allows agents to commit daily reports to /reports
+  issues: write             # Allows PM team to create/update tasks
+  pull-requests: write      # Allows Dev team to open PRs
+
+jobs:
+  run-ai-workforce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WixFox AI Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute 25 AI Employees & Generate Reports
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python src/run_workforce.py --team "${{ github.event.inputs.team || 'all' }}"
+
+      - name: Commit Daily Team Reports to GitHub
+        run: |
+          git config user.name "WixFox-AI-Supervisor"
+          git config user.email "ai-ops@wixfox.com"
+          git add reports/
+          git diff --staged --quiet || git commit -m "chore(reports): daily 5-team AI report $(date +%F)"
+          git push

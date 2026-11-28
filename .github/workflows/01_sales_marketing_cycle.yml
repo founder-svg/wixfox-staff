@@ -1,0 +1,45 @@
+name: 01 - Sales & Marketing Autonomous Cycle
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'   # Every 4 hours
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trigger_sales_run]
+
+permissions:
+  contents: write
+
+jobs:
+  sales-marketing-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WixFox Staff Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute Team 1 (5 Sales & Marketing Employees)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/run_workforce.py --team sales
+
+      - name: Commit Sales & Marketing Reports
+        run: |
+          git config user.name "WixFox-Sales-Agent"
+          git config user.email "sales-ai@wixfox.com"
+          git add reports/
+          git diff --staged --quiet || git commit -m "chore(sales): automated lead enrichment & campaign run $(date +%F)"
+          git push

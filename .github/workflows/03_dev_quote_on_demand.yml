@@ -1,0 +1,59 @@
+name: 03 - Dev & Quote On-Demand Execution
+
+on:
+  issues:
+    types: [opened, labeled]
+  repository_dispatch:
+    types: [trigger_dev_task, trigger_quote_request]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Execute dev or docs team'
+        required: true
+        default: 'dev'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  dev-quote-run:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'ai-dev') || contains(github.event.issue.labels.*.name, 'ai-quote')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WixFox Staff Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute Dev or Quote Team
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          TARGET="${{ github.event.inputs.target || 'dev' }}"
+          if [[ "${{ github.event.issue.labels.*.name }}" =~ "ai-quote" ]]; then
+            TARGET="docs"
+          fi
+          python src/run_workforce.py --team "$TARGET"
+
+      - name: Commit Artifacts
+        run: |
+          git config user.name "WixFox-Dev-Lead"
+          git config user.email "dev-ai@wixfox.com"
+          git add reports/
+          git diff --staged --quiet || git commit -m "feat(ai-worker): on-demand task implementation $(date +%F)"
+          git push

@@ -1,0 +1,48 @@
+name: 02 - Project Management & Finance Daily Check
+
+on:
+  schedule:
+    - cron: '30 4 * * *'   # 10:00 AM IST daily (04:30 UTC)
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trigger_pm_finance]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  pm-finance-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WixFox Staff Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute Teams 3 & 5 (PM & Finance)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python src/run_workforce.py --team pm
+          python src/run_workforce.py --team finance
+
+      - name: Commit PM & Finance Reports
+        run: |
+          git config user.name "WixFox-FinOps-Agent"
+          git config user.email "finance-ai@wixfox.com"
+          git add reports/
+          git diff --staged --quiet || git commit -m "chore(pm-finance): sprint velocity & invoice audit $(date +%F)"
+          git push
