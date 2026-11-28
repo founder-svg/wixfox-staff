@@ -1,0 +1,60 @@
+{
+  "name": "04_Monthly_Revenue_Cron",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "everyMonth",
+              "dayOfMonth": 1,
+              "hour": 9,
+              "minute": 0
+            }
+          ]
+        }
+      },
+      "name": "1st of Month 9AM",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/v1/workflows/trigger",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "workflow_type",
+              "value": "monthly_audit"
+            },
+            {
+              "name": "payload",
+              "value": "={ \"scheduled_run\": true }"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Trigger Monthly Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [450, 300]
+    }
+  ],
+  "connections": {
+    "1st of Month 9AM": {
+      "main": [
+        [
+          {
+            "node": "Trigger Monthly Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

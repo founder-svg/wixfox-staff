@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tax Invoice - WixFox</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #333; margin: 40px; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #2563eb; padding-bottom: 20px; }
+        .logo { font-size: 28px; font-weight: bold; color: #2563eb; letter-spacing: -1px; }
+        .invoice-title { font-size: 24px; text-align: right; color: #1e293b; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        th { background: #f1f5f9; padding: 12px; text-align: left; font-size: 13px; text-transform: uppercase; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        .total-box { margin-top: 20px; float: right; width: 320px; }
+        .total-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+        .grand-total { font-size: 18px; font-weight: bold; border-top: 2px solid #2563eb; padding-top: 10px; color: #2563eb; }
+        .footer { margin-top: 80px; font-size: 12px; color: #64748b; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <div class="logo">WixFox</div>
+            <p>Enterprise AI & Software Engineering<br>www.wixfox.com | contact@wixfox.com</p>
+        </div>
+        <div class="invoice-title">
+            TAX INVOICE<br>
+            <span style="font-size: 14px; color: #64748b;">Invoice #: {{ invoice_no }}</span>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div>
+            <strong>Billed To:</strong><br>
+            {{ client_name }}<br>
+            Milestone: {{ milestone_label }}
+        </div>
+        <div style="text-align: right;">
+            <strong>Invoice Date:</strong> {{ invoice_date }}<br>
+            <strong>Due Date:</strong> {{ due_date }}<br>
+            <strong>Status:</strong> <span style="text-transform: uppercase; color: #2563eb; font-weight: bold;">{{ status }}</span>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Rate (INR)</th>
+                <th>Qty</th>
+                <th>Total (INR)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ description }}</td>
+                <td>₹{{ "{:,.2f}".format(amount_inr) }}</td>
+                <td>1</td>
+                <td>₹{{ "{:,.2f}".format(amount_inr) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-box">
+        <div class="total-row">
+            <span>Subtotal:</span>
+            <span>₹{{ "{:,.2f}".format(amount_inr) }}</span>
+        </div>
+        <div class="total-row">
+            <span>GST (18%):</span>
+            <span>₹{{ "{:,.2f}".format(gst_inr) }}</span>
+        </div>
+        <div class="total-row grand-total">
+            <span>Total Payable:</span>
+            <span>₹{{ "{:,.2f}".format(total_inr) }}</span>
+        </div>
+    </div>
+
+    <div style="clear: both;"></div>
+
+    <div class="footer">
+        Thank you for partnering with WixFox. Payment is accepted via NEFT/RTGS or Razorpay.
+    </div>
+</body>
+</html>

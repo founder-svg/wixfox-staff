@@ -1,0 +1,74 @@
+{
+  "name": "02_Gmail_And_GDocs_Executor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "send_gmail",
+        "options": {}
+      },
+      "name": "Webhook Gmail Send",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 200]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.to }}",
+        "subject": "={{ $json.body.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.body.body }}"
+      },
+      "name": "Gmail Outbound",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [450, 200]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "create_gdoc",
+        "options": {}
+      },
+      "name": "Webhook GDoc Create",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 400]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "title": "={{ $json.body.title }}",
+        "content": "={{ $json.body.content }}"
+      },
+      "name": "Google Docs Outbound",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [450, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Gmail Send": {
+      "main": [
+        [
+          {
+            "node": "Gmail Outbound",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook GDoc Create": {
+      "main": [
+        [
+          {
+            "node": "Google Docs Outbound",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets
+.env
+*.env.local
+*.key
+*.pem
+*.cert
+
+# Database & Storage
+*.sqlite3
+*.db
+postgres_data/
+redis_data/
+n8n_data/
+storage/
+uploads/
+
+# IDEs & OS
+.idea/
+.vscode/
+.aisha/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Agent Logs & Checkpoints
+logs/
+*.log
+.langgraph/
