@@ -2,7 +2,7 @@
  * Cloudflare Worker: 100% Free Edge Webhook Proxy (100,000 req/day free)
  * Catches incoming webhooks from:
  * 1. wixfox.com lead forms
- * 2. Telegram Bot callback queries ([Approve] / [Reject] button clicks)
+ * 2. Telegram Bot callback queries ([Approve] / [Reject] and /assign commands)
  * 3. Razorpay payment captured webhooks
  * And dispatches them to GitHub Actions via repository_dispatch (Zero Server Cost).
  */
@@ -27,7 +27,12 @@ export default {
 
     // Determine target GitHub dispatch event type
     let eventType = 'trigger_sales_run';
-    if (path.includes('telegram')) {
+    const messageText = payload?.message?.text || '';
+
+    if (messageText.startsWith('/assign')) {
+      // Offline Task Assignment from Telegram!
+      eventType = 'assign_agent_task';
+    } else if (path.includes('telegram')) {
       eventType = 'trigger_telegram_action';
     } else if (path.includes('quote') || path.includes('docs')) {
       eventType = 'trigger_quote_request';

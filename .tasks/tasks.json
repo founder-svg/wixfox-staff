@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    {
+      "id": "WF-TASK-20261128-INIT",
+      "title": "Autonomous Offline Agent Task System Initialized",
+      "description": "System ready to accept tasks via GitHub Issues, Telegram /assign, or CLI. Will continue execution in background when offline.",
+      "assigned_team": "dev",
+      "assigned_employee": "dev_lead",
+      "priority": "high",
+      "status": "completed",
+      "github_issue_number": null,
+      "progress_logs": [
+        {
+          "timestamp": "2026-11-28T13:10:00Z",
+          "event": "Offline autonomous task queue initialized.",
+          "employee": "dev_lead"
+        }
+      ],
+      "deliverables": {},
+      "created_at": "2026-11-28T13:10:00Z",
+      "updated_at": "2026-11-28T13:10:00Z",
+      "completed_at": "2026-11-28T13:10:00Z",
+      "summary_result": "Offline task queue engine active and ready."
+    }
+  ]
+}

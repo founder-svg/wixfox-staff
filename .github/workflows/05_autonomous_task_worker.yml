@@ -1,0 +1,89 @@
+name: 05 - Autonomous Offline Task Worker
+
+on:
+  schedule:
+    - cron: '0 * * * *'    # Runs every hour to check pending offline tasks
+  issues:
+    types: [opened, labeled, assigned]
+  repository_dispatch:
+    types: [assign_agent_task]
+  workflow_dispatch:
+    inputs:
+      team:
+        description: 'Target team (sales, docs, pm, dev, finance, all)'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  run-autonomous-tasks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WixFox Staff Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Parse GitHub Issue into Task (if triggered by Issue)
+        id: parse_issue
+        if: github.event_name == 'issues'
+        run: |
+          python -c "
+          import json, os
+          from src.core.task_manager import task_manager
+
+          issue = json.loads('''${{ toJson(github.event.issue) }}''')
+          title = issue.get('title', 'Assigned Issue Task')
+          body = issue.get('body', '')
+          issue_no = issue.get('number')
+
+          # Detect team from labels or title
+          labels = [l.get('name', '').lower() for l in issue.get('labels', [])]
+          team = 'dev'
+          for l in labels:
+              if 'sales' in l: team = 'sales'
+              elif 'docs' in l or 'quote' in l: team = 'docs'
+              elif 'pm' in l: team = 'pm'
+              elif 'finance' in l: team = 'finance'
+              elif 'dev' in l: team = 'dev'
+
+          task = task_manager.assign_task(
+              title=title,
+              description=body,
+              assigned_team=team,
+              github_issue_number=issue_no
+          )
+          print(f'Queued task {task[\"id\"]} for issue #{issue_no}')
+          "
+
+      - name: Execute Autonomous Tasks (Offline Worker Loop)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -m src.core.autonomous_worker "${{ github.event.inputs.team || 'all' }}"
+
+      - name: Commit Deliverables and Task Updates to GitHub
+        run: |
+          git config user.name "WixFox-Autonomous-Worker"
+          git config user.email "autonomous-worker@wixfox.com"
+          git add .tasks/ deliverables/ reports/
+          git diff --staged --quiet || git commit -m "feat(autonomous): executed assigned offline task deliverables [skip ci]"
+          git push
